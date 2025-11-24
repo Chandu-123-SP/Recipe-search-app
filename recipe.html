@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Search App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffe6cc;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ff8800;
+            border-radius: 10px;
+            outline: none;
+        }
+        button {
+            margin-top: 10px;
+            padding: 12px 20px;
+            background: #ff8800;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        .recipe-box {
+            margin-top: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🍳 Recipe Search App</h2>
+        <input id="dishInput" type="text" placeholder="Enter dish name...">
+        <br>
+        <button onclick="searchRecipe()">Search</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function searchRecipe() {
+            const dish = document.getElementById("dishInput").value.trim();
+
+            const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${dish}`;
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.meals) {
+                        document.getElementById("result").innerHTML =
+                            "<p>No recipe found. Try another dish!</p>";
+                        return;
+                    }
+
+                    const meal = data.meals[0];
+
+                    document.getElementById("result").innerHTML = `
+                        <h3>${meal.strMeal}</h3>
+                        <img src="${meal.strMealThumb}">
+                        <p><strong>Category:</strong> ${meal.strCategory}</p>
+                        <p><strong>Area:</strong> ${meal.strArea}</p>
+                        <h4>Instructions:</h4>
+                        <p>${meal.strInstructions}</p>
+                    `;
+                })
+                .catch(err => console.error(err));
+        }
+    </script>
+
+</body>
+</html>
